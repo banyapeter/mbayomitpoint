@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b4a">
+<title>Mbayom IT-Point | Software Installation Form</title>
+<style>
+:root{--navy:#142b4a;--blue:#1d5fa7;--gold:#d5ad45;--ink:#243247;--muted:#66758a;--line:#dce3ec;--bg:#f3f6fa;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1000px;margin:28px auto;padding:0 16px 40px}
+.hero{background:linear-gradient(120deg,#102641,#1d5fa7);color:white;padding:30px 34px;border-radius:18px 18px 0 0;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff25;border-radius:50%;right:-80px;top:-120px;box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff08}
+.brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.logo{width:52px;height:52px;border:2px solid #ffffff90;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff}
+.brand strong{display:block;font-size:19px;letter-spacing:.2px}.brand small{color:#d8e7f8}
+.hero h1{font-size:27px;line-height:1.2;margin:25px 0 8px;position:relative;z-index:1}
+.hero p{margin:0;color:#e2edf8;max-width:680px;position:relative;z-index:1}
+.contact{margin-top:18px;font-weight:650;color:#fff;position:relative;z-index:1}
+.progress-wrap{background:#fff;padding:18px 28px;border-bottom:1px solid var(--line)}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.track{height:7px;background:#e9eef5;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .2s}
+form{background:#fff;padding:26px 28px 32px;border-radius:0 0 18px 18px;box-shadow:0 12px 35px #18345112}
+.section{border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px}
+.section h2{font-size:17px;margin:0 0 4px;color:var(--navy)}
+.intro{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label,.legend{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#34445a}
+.req{color:#c0392b}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font:inherit;outline:none}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1d5fa71a}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.option{display:flex;align-items:flex-start;gap:9px;font-weight:500;font-size:14px;margin:0}
+.option input{margin-top:4px;accent-color:var(--blue);width:16px;height:16px;flex:none}
+.subhead{font-weight:750;color:var(--navy);margin:16px 0 9px}
+.notice{background:#f0f6fc;border-left:4px solid var(--blue);padding:12px 14px;border-radius:7px;font-size:13px;color:#40546d;margin:12px 0}
+.warning{background:#fff8e8;border-left:4px solid var(--gold);padding:12px 14px;border-radius:7px;font-size:13px;color:#66501d;margin:12px 0}
+.terms{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:15px;background:#fbfcfe;font-size:13px}
+.terms h3{font-size:14px;color:var(--navy);margin:12px 0 4px}.terms p{margin:5px 0}
+.signature-box{border:1px dashed #9aaabd;border-radius:9px;background:#fbfcfe;overflow:hidden}
+canvas{display:block;width:100%;height:150px;touch-action:none}
+.sig-actions{display:flex;justify-content:flex-end;padding:8px;gap:8px}
+button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}
+.secondary{background:#edf2f7;color:#33465d}.primary{background:var(--blue);color:#fff}.gold{background:var(--gold);color:#1e2c40}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:22px}
+.actions .right{display:flex;gap:10px;flex-wrap:wrap}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.hidden{display:none!important}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:650px){.wrap{margin:0 auto;padding:0 0 20px}.hero{border-radius:0;padding:24px 20px}.hero h1{font-size:23px}.progress-wrap,form{padding:18px 16px}.section{padding:17px}.grid,.options,.checklist{grid-template-columns:1fr}.field.full{grid-column:auto}.brand strong{font-size:16px}}
+@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.hero{border-radius:0;print-color-adjust:exact}.progress-wrap,.actions,.sig-actions{display:none!important}form{box-shadow:none;padding:14px}.section{break-inside:avoid}.terms{max-height:none;overflow:visible}input,textarea,select{border:1px solid #999!important}button{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="brand"><div class="logo">M</div><div><strong>MBAYOM IT-POINT</strong><small>GLOBAL SOLUTIONS</small></div></div>
+  <h1>Software Installation &amp; Customer Onboarding</h1>
+  <p>Help us understand your business, installation requirements and training needs so we can configure your solution correctly.</p>
+  <div class="contact">Customer Support: +234 815 811 5339</div>
+</header>
+<div class="progress-wrap"><div class="progress-top"><span>Form completion</span><span id="progressText">0% completed</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+
+<form id="installForm">
+<section class="section">
+<h2>1. Order &amp; Contact Information</h2><p class="intro">Provide the details associated with your software installation order.</p>
+<div class="grid">
+<div class="field"><label>Sales / Order Reference</label><input type="text" name="orderReference" placeholder="Enter order or quotation number"><div class="hint">Use the reference provided by Mbayom IT-Point, if available.</div></div>
+<div class="field"><label>Customer Email Address <span class="req">*</span></label><input type="email" name="customerEmail" required placeholder="name@example.com"></div>
+<div class="field full"><span class="legend">Software to be installed <span class="req">*</span></span><div class="options">
+<label class="option"><input type="checkbox" name="software" value="SambaPOS V4"> SambaPOS V4</label>
+<label class="option"><input type="checkbox" name="software" value="SambaPOS V5"> SambaPOS V5</label>
+<label class="option"><input type="checkbox" name="software" value="Odoo ERP Cloud"> Odoo ERP Cloud</label>
+<label class="option"><input type="checkbox" name="software" value="Odoo ERP On-Premise"> Odoo ERP On-Premise</label>
+<label class="option"><input type="checkbox" name="software" value="Aronium"> Aronium</label>
+<label class="option"><input type="checkbox" name="software" value="Loyverse"> Loyverse</label>
+<label class="option"><input type="checkbox" name="software" value="ShopKyte"> ShopKyte</label>
+<label class="option"><input type="checkbox" name="software" value="Other" id="softwareOther"> Other</label>
+</div><div id="softwareOtherWrap" class="field hidden" style="margin-top:10px"><label>Specify other software</label><input type="text" name="otherSoftware"></div></div>
+<div class="field"><label>Primary Contact First Name <span class="req">*</span></label><input type="text" name="firstName" required></div>
+<div class="field"><label>Primary Contact Last Name <span class="req">*</span></label><input type="text" name="lastName" required></div>
+<div class="field"><label>Primary Contact Phone <span class="req">*</span></label><input type="tel" name="contactPhone" required placeholder="+234..."></div>
+<div class="field"><label>Alternative Phone</label><input type="tel" name="altPhone" placeholder="Optional"></div>
+</div>
+</section>
+
+<section class="section">
+<h2>2. Business Information</h2><p class="intro">These details may be used to configure your business profile and customer receipts.</p>
+<div class="grid">
+<div class="field"><label>Business Name <span class="req">*</span></label><input type="text" name="businessName" required></div>
+<div class="field"><label>Business Telephone Number(s) <span class="req">*</span></label><input type="tel" name="businessPhone" required placeholder="Separate multiple numbers with commas"></div>
+<div class="field full"><label>Business Address <span class="req">*</span></label><input type="text" name="address" required placeholder="Street address, city, state"></div>
+<div class="field"><label>Business Website</label><input type="text" name="website" placeholder="https://"></div>
+<div class="field"><label>Business Email</label><input type="email" name="businessEmail" placeholder="Optional"></div>
+<div class="field full"><label>Business Logo</label><input type="file" name="businessLogo" accept="image/*"><div class="hint">Optional. Use a clear PNG, JPG or WebP logo.</div></div>
+</div>
+<div class="subhead">Receipt / Invoice Configuration</div>
+<div class="grid">
+<div class="field full"><label>Message to appear on receipt (top and/or bottom)</label><textarea name="receiptMessage" placeholder="e.g. Thank you for your patronage. Follow us on..."></textarea></div>
+<div class="field full"><span class="legend">Do you charge VAT (7.5%)? <span class="req">*</span></span><div class="options">
+<label class="option"><input type="radio" name="vat" value="No" required> No</label>
+<label class="option"><input type="radio" name="vat" value="Inclusive"> Yes – VAT inclusive in prices</label>
+<label class="option"><input type="radio" name="vat" value="Exclusive"> Yes – VAT added separately</label>
+</div></div>
+<div class="field"><label>Other Surcharges</label><input type="text" name="surcharges" placeholder="e.g. Service charge 5%"></div>
+<div class="field full"><span class="legend">Payment methods accepted <span class="req">*</span></span><div class="options">
+<label class="option"><input type="checkbox" name="paymentMethods" value="Cash"> Cash</label>
+<label class="option"><input type="checkbox" name="paymentMethods" value="POS / Card"> POS / Debit or Credit Card</label>
+<label class="option"><input type="checkbox" name="paymentMethods" value="Bank Transfer"> Bank Transfer</label>
+<label class="option"><input type="checkbox" name="paymentMethods" value="Bank QR Payment"> Bank QR Payment</label>
+<label class="option"><input type="checkbox" name="paymentMethods" value="Customer Account / Credit"> Customer Account / Credit</label>
+<label class="option"><input type="checkbox" name="paymentMethods" value="Other"> Other</label>
+</div></div>
+</div>
+</section>
+
+<section class="section">
+<h2>3. Additional Requirements &amp; Data Entry</h2><p class="intro">Tell us about any special requirements and how your products or services should be entered.</p>
+<div class="grid">
+<div class="field full"><label>Other requests / special instructions</label><textarea name="otherRequests" placeholder="Describe any requirement not covered elsewhere."></textarea></div>
+<div class="field full"><div class="notice"><strong>Data entry guidance:</strong> Product or service data will be entered according to the scope agreed with the Mbayom IT-Point representative. We will provide the required template and instructions where applicable.</div></div>
+<div class="field"><label>Upload Product / Service Price List</label><input type="file" name="priceList" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png"></div>
+<div class="field"><label>Data Entry Arrangement <span class="req">*</span></label><select name="dataEntry" required><option value="">Select an arrangement</option><option>Customer supplies an electronic price list for upload</option><option>Handwritten list / image to be typed and uploaded at an agreed cost</option><option>Mbayom personnel will profile, count and enter items at an agreed cost</option><option>Customer will handle data entry</option></select></div>
+</div>
+</section>
+
+<section class="section">
+<h2>4. Optional Add-ons</h2><p class="intro">Select only the add-ons included in your agreed installation scope. Additional charges may apply.</p>
+<div class="options">
+<label class="option"><input type="checkbox" name="addons" value="Additional User Terminal"> Additional User Terminal</label>
+<label class="option"><input type="checkbox" name="addons" value="Advanced Accounting"> Advanced Accounting</label>
+<label class="option"><input type="checkbox" name="addons" value="Advanced Price Lists and Formulas"> Advanced Price Lists &amp; Formulas</label>
+<label class="option"><input type="checkbox" name="addons" value="Attendance (No Device)"> Attendance (No Device)</label>
+<label class="option"><input type="checkbox" name="addons" value="Attendance Device Integration"> Attendance Sync with Time Attendance Device</label>
+<label class="option"><input type="checkbox" name="addons" value="Automatic Report Sync"> Automatically Sync Reports</label>
+<label class="option"><input type="checkbox" name="addons" value="Barcode Generator"> Barcode Generator</label>
+<label class="option"><input type="checkbox" name="addons" value="Barcode Printer Integration"> Barcode Printer Integration</label>
+<label class="option"><input type="checkbox" name="addons" value="Basic Accounting"> Basic Accounting</label>
+<label class="option"><input type="checkbox" name="addons" value="Customer Loyalty"> Customer Loyalty</label>
+<label class="option"><input type="checkbox" name="addons" value="Digital Scale Integration"> Digital Scale Integration</label>
+<label class="option"><input type="checkbox" name="addons" value="Expense Management"> Expense Management</label>
+<label class="option"><input type="checkbox" name="addons" value="Expiry Date Tracking"> Expiry Date Tracking &amp; Reporting</label>
+<label class="option"><input type="checkbox" name="addons" value="Inventory Setup 1:1"> Inventory Setup (1:1)</label>
+<label class="option"><input type="checkbox" name="addons" value="Inventory Setup 1:Many"> Inventory Setup (1:Many)</label>
+<label class="option"><input type="checkbox" name="addons" value="Manufacturing"> Manufacturing</label>
+<label class="option"><input type="checkbox" name="addons" value="Mobile Ordering"> Mobile Ordering</label>
+<label class="option"><input type="checkbox" name="addons" value="Multiple Inventory Locations"> Multiple Inventory Locations</label>
+<label class="option"><input type="checkbox" name="addons" value="Project Management"> Project Management</label>
+<label class="option"><input type="checkbox" name="addons" value="QR Menu"> QR Menu</label>
+<label class="option"><input type="checkbox" name="addons" value="SambaPOS QR Menu"> SambaPOS QR Menu</label>
+</div>
+<div class="warning">Add-on selection is a request record, not confirmation of payment. Confirm availability, scope and pricing with Mbayom IT-Point before implementation.</div>
+<div class="grid">
+<div class="field"><label>Installation Fee (₦)</label><input type="number" name="installationFee" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label>Add-on Fee (₦)</label><input type="number" name="addonFee" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label>Other Agreed Charges (₦)</label><input type="number" name="otherFee" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label>Total Agreed Amount (₦)</label><input type="number" name="totalFee" min="0" step="0.01" placeholder="Enter agreed total"></div>
+</div>
+</section>
+
+<section class="section">
+<h2>5. Training &amp; Installation Schedule</h2><p class="intro">Choose how your team will be trained and provide your preferred dates and location.</p>
+<div class="grid">
+<div class="field full"><span class="legend">Preferred training method <span class="req">*</span></span><div class="options">
+<label class="option"><input type="radio" name="trainingMethod" value="Physical" required> Physical / On-site</label>
+<label class="option"><input type="radio" name="trainingMethod" value="Online"> Online (Zoom, Google Meet or similar)</label>
+<label class="option"><input type="radio" name="trainingMethod" value="No Training"> No training (Fast track)</label>
+</div></div>
+<div class="field"><label>Training Email Address <span class="req">*</span></label><input type="email" name="trainingEmail" required></div>
+<div class="field"><label>Preferred Training Start Date</label><input type="date" name="trainingDate"></div>
+<div class="field"><label>Proposed Installation Start Date</label><input type="date" name="installDate"></div>
+<div class="field"><label>Expected Completion Date</label><input type="date" name="completionDate"></div>
+<div class="field"><label>Training / Installation Location</label><input type="text" name="location" placeholder="City, state or full site address"></div>
+<div class="field"><label>Number of Users to Train</label><input type="number" name="trainees" min="1" placeholder="e.g. 5"></div>
+<div class="field full"><label>Training topics / notes</label><textarea name="trainingNotes" placeholder="e.g. cashier operations, inventory, reports, administration"></textarea></div>
+</div>
+<div class="notice">Training sessions, duration and number of visits will be agreed in writing before commencement. Please ensure the relevant staff are available.</div>
+</section>
+
+<section class="section">
+<h2>6. Terms, Conditions &amp; Customer Consent</h2><p class="intro">Please review the service terms before accepting.</p>
+<div class="terms">
+<h3>Service Agreement</h3>
+<p>This agreement is between <strong>Mbayom IT-Point Global Solutions</strong> (“Mbayom”) and the business identified in this form (“Customer”) for the software installation, configuration, training and related services described in the agreed quotation, invoice or order reference.</p>
+<h3>Scope of Work</h3>
+<p>The agreed quotation, invoice or written scope defines the services to be delivered. Any additional feature, visit, integration, hardware, data entry or change outside that scope may require a separate agreement and charge.</p>
+<h3>Customer Responsibilities</h3>
+<p>The Customer is responsible for providing accurate business information, product/service lists, authorised access to systems where necessary, suitable power and network infrastructure, and staff availability for training. The Customer should maintain backups of important business data.</p>
+<h3>Data &amp; Privacy</h3>
+<p>Information supplied through this form will be used to assess, configure and deliver the requested services and to communicate about this project. Do not enter passwords, PINs, payment card details, bank login details or other sensitive authentication information. Access credentials, if ever required, must be handled through an agreed secure method and not entered in this form.</p>
+<p>Customer information should only be accessed by personnel who need it to deliver the service and should not be disclosed to unauthorised parties. Any marketing messages or promotional communication require a separate optional choice below.</p>
+<h3>Payment &amp; Delivery</h3>
+<p>Fees, payment milestones, delivery timelines, support arrangements and any applicable warranty or service commitments will be those stated in the accepted quotation or a separate written agreement. Dates in this form are proposed dates until confirmed by Mbayom.</p>
+<h3>Acceptance</h3>
+<p>By signing and submitting this form, the Customer confirms that the information supplied is accurate, has read these terms, and authorises Mbayom to proceed with the work described in the agreed scope.</p>
+</div>
+<div style="margin-top:14px">
+<label class="option"><input type="checkbox" name="termsAccepted" required> I have read and accept the Service Agreement and Terms &amp; Conditions. <span class="req">*</span></label>
+<label class="option" style="margin-top:10px"><input type="checkbox" name="marketingConsent" value="Yes"> I agree to receive optional product updates, offers and promotional messages from Mbayom IT-Point.</label>
+</div>
+</section>
+
+<section class="section">
+<h2>7. Customer Signature &amp; Technician Completion Report</h2><p class="intro">The customer or authorised representative should sign below. The technician can complete the report after the work.</p>
+<div class="grid">
+<div class="field"><label>Authorised Representative's Name <span class="req">*</span></label><input type="text" name="signatoryName" required></div>
+<div class="field"><label>Signature Date</label><input type="date" name="signatureDate"></div>
+<div class="field full"><label>Customer Signature <span class="req">*</span></label><div class="signature-box"><canvas id="signature" aria-label="Draw customer signature"></canvas><div class="sig-actions"><button type="button" class="secondary" id="clearSignature">Clear signature</button></div></div><input type="hidden" name="signatureData" id="signatureData"><div class="hint">Use your finger, mouse or stylus to sign in the box.</div></div>
+</div>
+<div class="subhead">Technician Installation Checklist</div>
+<div class="checklist">
+<label class="option"><input type="checkbox" name="checklist" value="Software installed"> Software installed</label>
+<label class="option"><input type="checkbox" name="checklist" value="Database configured"> Database configured</label>
+<label class="option"><input type="checkbox" name="checklist" value="Products imported"> Products / services imported</label>
+<label class="option"><input type="checkbox" name="checklist" value="Printers tested"> Printers / devices tested</label>
+<label class="option"><input type="checkbox" name="checklist" value="Users configured"> Users and permissions configured</label>
+<label class="option"><input type="checkbox" name="checklist" value="Reports checked"> Reports checked</label>
+<label class="option"><input type="checkbox" name="checklist" value="Training completed"> Training completed</label>
+<label class="option"><input type="checkbox" name="checklist" value="Customer handover"> Customer handover completed</label>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="field"><label>Technician Name</label><input type="text" name="technicianName"></div>
+<div class="field"><label>Actual Completion Date</label><input type="date" name="actualCompletion"></div>
+<div class="field full"><label>Post-Installation Visitation / Service Report</label><textarea name="serviceReport" placeholder="Record work completed, outstanding issues, customer feedback and follow-up actions."></textarea></div>
+<div class="field"><label>Customer Acceptance Status</label><select name="acceptanceStatus"><option value="">Select status</option><option>Accepted / Completed</option><option>Accepted with outstanding items</option><option>Pending customer confirmation</option></select></div>
+<div class="field"><label>Follow-up Date</label><input type="date" name="followUpDate"></div>
+</div>
+</section>
+
+<div class="warning"><strong>Important:</strong> This standalone HTML form runs in your browser. It does not automatically send responses or uploaded files to Mbayom. To receive submissions online, connect it to a secure backend, database or approved form service before publishing it.</div>
+<div class="actions"><button type="reset" class="secondary">Clear form</button><div class="right"><button type="button" class="secondary" id="printBtn">Print / Save as PDF</button><button type="button" class="primary" id="downloadBtn">Download Completed Form</button></div></div>
+</form>
+<div class="footer">Mbayom IT-Point Global Solutions · Customer Installation &amp; Onboarding<br>Support: +234 815 811 5339</div>
+</div>
+<script>
+const form=document.getElementById('installForm');
+const inputs=[...form.querySelectorAll('input:not([type=file]):not([type=hidden]),select,textarea')];
+function updateProgress(){let filled=inputs.filter(el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value.trim()!=='').length;let pct=Math.round(filled/inputs.length*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressText').textContent=pct+'% completed'}
+form.addEventListener('input',updateProgress);form.addEventListener('change',updateProgress);
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('click',e=>{
+  if(e.target.id!=='downloadBtn') return;
+  const software=[...form.querySelectorAll('input[name="software"]:checked')];
+  const payments=[...form.querySelectorAll('input[name="paymentMethods"]:checked')];
+  if(!software.length){e.preventDefault();alert('Please select at least one software package.');}
+  else if(!payments.length){e.preventDefault();alert('Please select at least one accepted payment method.');}
+});
+document.getElementById('softwareOther').addEventListener('change',e=>document.getElementById('softwareOtherWrap').classList.toggle('hidden',!e.target.checked));
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+form.addEventListener('reset',()=>setTimeout(()=>{clearSig();updateProgress();document.getElementById('softwareOtherWrap').classList.add('hidden')},0));
+const canvas=document.getElementById('signature'),ctx=canvas.getContext('2d');let drawing=false,hasSignature=false;
+function resizeCanvas(){const r=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;const old=hasSignature?canvas.toDataURL():null;canvas.width=r.width*ratio;canvas.height=150*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.strokeStyle='#142b4a';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';if(old){let im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,150);im.src=old}}
+function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;hasSignature=true;canvas.setPointerCapture(e.pointerId);let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+['pointerup','pointercancel','pointerleave'].forEach(n=>canvas.addEventListener(n,()=>{drawing=false;document.getElementById('signatureData').value=hasSignature?canvas.toDataURL('image/png'):''}));
+function clearSig(){ctx.clearRect(0,0,canvas.width,canvas.height);hasSignature=false;document.getElementById('signatureData').value=''}
+document.getElementById('clearSignature').addEventListener('click',clearSig);window.addEventListener('resize',resizeCanvas);resizeCanvas();
+function collect(){const data={};new FormData(form).forEach((v,k)=>{if(v instanceof File){if(v.name)data[k]=v.name;return}if(data[k]!==undefined)data[k]=Array.isArray(data[k])?[...data[k],v]:[data[k],v];else data[k]=v});data.generatedAt=new Date().toISOString();return data}
+document.getElementById('downloadBtn').addEventListener('click',()=>{if(!form.reportValidity())return;if(!hasSignature){alert('Please add the customer signature before downloading.');return}document.getElementById('signatureData').value=canvas.toDataURL('image/png');const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Mbayom-Installation-Form-Submission.json';a.click();URL.revokeObjectURL(a.href);});
+updateProgress();
+</script>
+</body>
+</html>

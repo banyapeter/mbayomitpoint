@@ -51,7 +51,18 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 .hidden{display:none!important}
 .checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:650px){.wrap{margin:0 auto;padding:0 0 20px}.hero{border-radius:0;padding:24px 20px}.hero h1{font-size:23px}.progress-wrap,form{padding:18px 16px}.section{padding:17px}.grid,.options,.checklist{grid-template-columns:1fr}.field.full{grid-column:auto}.brand strong{font-size:16px}}
-@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.hero{border-radius:0;print-color-adjust:exact}.progress-wrap,.actions,.sig-actions{display:none!important}form{box-shadow:none;padding:14px}.section{break-inside:avoid}.terms{max-height:none;overflow:visible}input,textarea,select{border:1px solid #999!important}button{display:none}}
+@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.hero{border-radius:0;print-color-adjust:exact}.progress-wrap,.actions,.sig-actions,.status{display:none!important}form{box-shadow:none;padding:14px}.section{break-inside:avoid}.terms{max-height:none;overflow:visible}input,textarea,select{border:1px solid #999!important}button{display:none}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.error-msg{color:#c0392b;font-size:12.5px;margin-top:6px;font-weight:600}
+.group-error{outline:2px solid #c0392b33;outline-offset:6px;border-radius:6px}
+.status{margin-top:16px;padding:13px 15px;border-radius:8px;font-size:14px;font-weight:600}
+.status.err{background:#fdecea;color:#8c2a1f;border-left:4px solid #c0392b}
+.status.info{background:#f0f6fc;color:#2b4766;border-left:4px solid var(--blue)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.success{background:#fff;border-radius:0 0 18px 18px;padding:48px 28px;text-align:center;box-shadow:0 12px 35px #18345112}
+.success h2{color:var(--navy);margin:12px 0 6px;font-size:24px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto}
+.refid{display:inline-block;margin:14px 0;padding:8px 16px;border:1px dashed var(--blue);border-radius:8px;font-weight:800;color:var(--navy);letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -65,24 +76,25 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 <div class="progress-wrap"><div class="progress-top"><span>Form completion</span><span id="progressText">0% completed</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
 
 <form id="installForm">
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
 <section class="section">
 <h2>1. Order &amp; Contact Information</h2><p class="intro">Provide the details associated with your software installation order.</p>
 <div class="grid">
 <div class="field"><label>Sales / Order Reference</label><input type="text" name="orderReference" placeholder="Enter order or quotation number"><div class="hint">Use the reference provided by Mbayom IT-Point, if available.</div></div>
 <div class="field"><label>Customer Email Address <span class="req">*</span></label><input type="email" name="customerEmail" required placeholder="name@example.com"></div>
-<div class="field full"><span class="legend">Software to be installed <span class="req">*</span></span><div class="options">
+<div class="field full" id="softwareGroup"><span class="legend">Software to be installed <span class="req">*</span></span><div class="options">
 <label class="option"><input type="checkbox" name="software" value="SambaPOS V4"> SambaPOS V4</label>
 <label class="option"><input type="checkbox" name="software" value="SambaPOS V5"> SambaPOS V5</label>
 <label class="option"><input type="checkbox" name="software" value="Odoo ERP Cloud"> Odoo ERP Cloud</label>
 <label class="option"><input type="checkbox" name="software" value="Odoo ERP On-Premise"> Odoo ERP On-Premise</label>
 <label class="option"><input type="checkbox" name="software" value="Aronium"> Aronium</label>
-<label class="option"><input type="checkbox" name="software" value="MbayomPOSRest"> MbayomPOS Restaurant Offline</label>
-<label class="option"><input type="checkbox" name="software" value="MbayomPOSRest"> MbayomPOS Restaurant Cloud</label>
+<label class="option"><input type="checkbox" name="software" value="MbayomPOS Restaurant Offline"> MbayomPOS Restaurant Offline</label>
+<label class="option"><input type="checkbox" name="software" value="MbayomPOS Restaurant Cloud"> MbayomPOS Restaurant Cloud</label>
 <label class="option"><input type="checkbox" name="software" value="Loyverse"> Loyverse</label>
-<label class="option"><input type="checkbox" name="software" value="mbayom360"> Mbayom 360 Hotels Offline</label>
-<label class="option"><input type="checkbox" name="software" value="mbayom360"> Mbayom 360 Hotels Cloud</label>
+<label class="option"><input type="checkbox" name="software" value="Mbayom 360 Hotels Offline"> Mbayom 360 Hotels Offline</label>
+<label class="option"><input type="checkbox" name="software" value="Mbayom 360 Hotels Cloud"> Mbayom 360 Hotels Cloud</label>
 <label class="option"><input type="checkbox" name="software" value="Other" id="softwareOther"> Other</label>
-</div><div id="softwareOtherWrap" class="field hidden" style="margin-top:10px"><label>Specify other software</label><input type="text" name="otherSoftware"></div></div>
+</div><div id="softwareOtherWrap" class="field hidden" style="margin-top:10px"><label>Specify other software <span class="req">*</span></label><input type="text" name="otherSoftware"></div></div>
 <div class="field"><label>Primary Contact First Name <span class="req">*</span></label><input type="text" name="firstName" required></div>
 <div class="field"><label>Primary Contact Last Name <span class="req">*</span></label><input type="text" name="lastName" required></div>
 <div class="field"><label>Primary Contact Phone <span class="req">*</span></label><input type="tel" name="contactPhone" required placeholder="+234..."></div>
@@ -98,7 +110,7 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 <div class="field full"><label>Business Address <span class="req">*</span></label><input type="text" name="address" required placeholder="Street address, city, state"></div>
 <div class="field"><label>Business Website</label><input type="text" name="website" placeholder="https://"></div>
 <div class="field"><label>Business Email</label><input type="email" name="businessEmail" placeholder="Optional"></div>
-<div class="field full"><label>Business Logo</label><input type="file" name="businessLogo" accept="image/*"><div class="hint">Optional. Use a clear PNG, JPG or WebP logo.</div></div>
+<div class="field full"><label>Business Logo</label><input type="file" name="businessLogo" accept="image/*"><div class="hint">Optional. Use a clear PNG, JPG or WebP logo. Files are not uploaded with this form; after submitting, send the logo to Mbayom on WhatsApp or email.</div></div>
 </div>
 <div class="subhead">Receipt / Invoice Configuration</div>
 <div class="grid">
@@ -109,7 +121,7 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 <label class="option"><input type="radio" name="vat" value="Exclusive"> Yes – VAT added separately</label>
 </div></div>
 <div class="field"><label>Other Surcharges</label><input type="text" name="surcharges" placeholder="e.g. Service charge 5%"></div>
-<div class="field full"><span class="legend">Payment methods accepted <span class="req">*</span></span><div class="options">
+<div class="field full" id="paymentGroup"><span class="legend">Payment methods accepted <span class="req">*</span></span><div class="options">
 <label class="option"><input type="checkbox" name="paymentMethods" value="Cash"> Cash</label>
 <label class="option"><input type="checkbox" name="paymentMethods" value="POS / Card"> POS / Debit or Credit Card</label>
 <label class="option"><input type="checkbox" name="paymentMethods" value="Bank Transfer"> Bank Transfer</label>
@@ -125,7 +137,7 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 <div class="grid">
 <div class="field full"><label>Other requests / special instructions</label><textarea name="otherRequests" placeholder="Describe any requirement not covered elsewhere."></textarea></div>
 <div class="field full"><div class="notice"><strong>Data entry guidance:</strong> Product or service data will be entered according to the scope agreed with the Mbayom IT-Point representative. We will provide the required template and instructions where applicable.</div></div>
-<div class="field"><label>Upload Product / Service Price List</label><input type="file" name="priceList" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png"></div>
+<div class="field"><label>Upload Product / Service Price List</label><input type="file" name="priceList" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png"><div class="hint">Files are not uploaded with this form; after submitting, send the price list to Mbayom on WhatsApp or email.</div></div>
 <div class="field"><label>Data Entry Arrangement <span class="req">*</span></label><select name="dataEntry" required><option value="">Select an arrangement</option><option>Customer supplies an electronic price list for upload</option><option>Handwritten list / image to be typed and uploaded at an agreed cost</option><option>Mbayom personnel will profile, count and enter items at an agreed cost</option><option>Customer will handle data entry</option></select></div>
 </div>
 </section>
@@ -135,7 +147,7 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 <div class="options">
 <label class="option"><input type="checkbox" name="addons" value="Additional User Terminal"> Additional User Terminal</label>
 <label class="option"><input type="checkbox" name="addons" value="Advanced Accounting"> Advanced Accounting</label>
-<label class="option"><input type="checkbox" name="addons" value="PayRoll"> PayRoll</label>
+<label class="option"><input type="checkbox" name="addons" value="Payroll"> Payroll</label>
 <label class="option"><input type="checkbox" name="addons" value="Attendance Module"> Attendance Module</label>
 <label class="option"><input type="checkbox" name="addons" value="Advanced Price Lists and Formulas"> Advanced Price Lists &amp; Formulas</label>
 <label class="option"><input type="checkbox" name="addons" value="Attendance (No Device)"> Attendance (No Device)</label>
@@ -213,7 +225,7 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 <div class="grid">
 <div class="field"><label>Authorised Representative's Name <span class="req">*</span></label><input type="text" name="signatoryName" required></div>
 <div class="field"><label>Signature Date</label><input type="date" name="signatureDate"></div>
-<div class="field full"><label>Customer Signature <span class="req">*</span></label><div class="signature-box"><canvas id="signature" aria-label="Draw customer signature"></canvas><div class="sig-actions"><button type="button" class="secondary" id="clearSignature">Clear signature</button></div></div><input type="hidden" name="signatureData" id="signatureData"><div class="hint">Use your finger, mouse or stylus to sign in the box.</div></div>
+<div class="field full" id="signatureGroup"><label>Customer Signature <span class="req">*</span></label><div class="signature-box"><canvas id="signature" aria-label="Draw customer signature"></canvas><div class="sig-actions"><button type="button" class="secondary" id="clearSignature">Clear signature</button></div></div><input type="hidden" name="signatureData" id="signatureData"><div class="hint">Use your finger, mouse or stylus to sign in the box.</div></div>
 </div>
 <div class="subhead">Technician Installation Checklist</div>
 <div class="checklist">
@@ -235,9 +247,21 @@ button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700
 </div>
 </section>
 
-<div class="warning"><strong>Important:</strong> This standalone HTML form runs in your browser. It does not automatically send responses or uploaded files to Mbayom. To receive submissions online, connect it to a secure backend, database or approved form service before publishing it.</div>
-<div class="actions"><button type="reset" class="secondary">Clear form</button><div class="right"><button type="button" class="secondary" id="printBtn">Print / Save as PDF</button><button type="button" class="primary" id="downloadBtn">Download Completed Form</button></div></div>
+<div id="status" class="status hidden" role="alert" aria-live="polite"></div>
+<div class="actions"><button type="reset" class="secondary" id="resetBtn">Clear form</button><div class="right"><button type="button" class="secondary" id="printBtn">Print / Save as PDF</button><button type="submit" class="primary" id="submitBtn">Submit form</button></div></div>
 </form>
+<div class="success hidden" id="success">
+  <div class="tick" aria-hidden="true">&#10003;</div>
+  <h2>Form submitted</h2>
+  <p>Thank you. Mbayom IT-Point has received your details and will contact you to confirm scope, pricing and schedule.</p>
+  <div class="refid" id="refId"></div>
+  <p class="hint" id="fileReminder"></p>
+  <p class="hint">Keep this reference number when contacting support on +234 815 811 5339.</p>
+  <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button type="button" class="secondary" id="printCopy">Print / Save a copy</button>
+    <button type="button" class="primary" id="newForm">Submit another form</button>
+  </div>
+</div>
 <div class="footer">Mbayom IT-Point Global Solutions · Customer Installation &amp; Onboarding<br>Support: +234 815 811 5339</div>
 </div>
 <script>
@@ -245,14 +269,6 @@ const form=document.getElementById('installForm');
 const inputs=[...form.querySelectorAll('input:not([type=file]):not([type=hidden]),select,textarea')];
 function updateProgress(){let filled=inputs.filter(el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value.trim()!=='').length;let pct=Math.round(filled/inputs.length*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressText').textContent=pct+'% completed'}
 form.addEventListener('input',updateProgress);form.addEventListener('change',updateProgress);
-form.addEventListener('submit',e=>e.preventDefault());
-form.addEventListener('click',e=>{
-  if(e.target.id!=='downloadBtn') return;
-  const software=[...form.querySelectorAll('input[name="software"]:checked')];
-  const payments=[...form.querySelectorAll('input[name="paymentMethods"]:checked')];
-  if(!software.length){e.preventDefault();alert('Please select at least one software package.');}
-  else if(!payments.length){e.preventDefault();alert('Please select at least one accepted payment method.');}
-});
 document.getElementById('softwareOther').addEventListener('change',e=>document.getElementById('softwareOtherWrap').classList.toggle('hidden',!e.target.checked));
 document.getElementById('printBtn').addEventListener('click',()=>window.print());
 form.addEventListener('reset',()=>setTimeout(()=>{clearSig();updateProgress();document.getElementById('softwareOtherWrap').classList.add('hidden')},0));
@@ -264,8 +280,152 @@ canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);ctx.li
 ['pointerup','pointercancel','pointerleave'].forEach(n=>canvas.addEventListener(n,()=>{drawing=false;document.getElementById('signatureData').value=hasSignature?canvas.toDataURL('image/png'):''}));
 function clearSig(){ctx.clearRect(0,0,canvas.width,canvas.height);hasSignature=false;document.getElementById('signatureData').value=''}
 document.getElementById('clearSignature').addEventListener('click',clearSig);window.addEventListener('resize',resizeCanvas);resizeCanvas();
-function collect(){const data={};new FormData(form).forEach((v,k)=>{if(v instanceof File){if(v.name)data[k]=v.name;return}if(data[k]!==undefined)data[k]=Array.isArray(data[k])?[...data[k],v]:[data[k],v];else data[k]=v});data.generatedAt=new Date().toISOString();return data}
-document.getElementById('downloadBtn').addEventListener('click',()=>{if(!form.reportValidity())return;if(!hasSignature){alert('Please add the customer signature before downloading.');return}document.getElementById('signatureData').value=canvas.toDataURL('image/png');const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Mbayom-Installation-Form-Submission.json';a.click();URL.revokeObjectURL(a.href);});
+
+/* ================= GOOGLE SHEETS SUBMISSION ================= */
+const CONFIG = {
+  MODE: 'googleForm',   // 'googleForm' (recommended) or 'webhook' (Make / Zapier / SheetDB etc.)
+
+  // --- MODE 'googleForm': the form's "formResponse" URL (see setup steps) ---
+  GOOGLE_FORM_URL: 'https://docs.google.com/forms/d/e/PASTE_FORM_ID_HERE/formResponse',
+  // Map each field to its Google Form entry ID (see setup steps)
+  ENTRIES: {
+    submissionId:   'entry.0000000001',
+    businessName:   'entry.0000000002',
+    contactName:    'entry.0000000003',
+    contactPhone:   'entry.0000000004',
+    customerEmail:  'entry.0000000005',
+    address:        'entry.0000000006',
+    software:       'entry.0000000007',
+    addons:         'entry.0000000008',
+    orderReference: 'entry.0000000009',
+    totalFee:       'entry.0000000010',
+    trainingMethod: 'entry.0000000011',
+    installDate:    'entry.0000000012',
+    location:       'entry.0000000013',
+    termsAccepted:  'entry.0000000014',
+    signatoryName:  'entry.0000000015',
+    details:        'entry.0000000016'   // full submission as JSON text
+  },
+
+  // --- MODE 'webhook': URL that receives the JSON ---
+  WEBHOOK_URL: ''
+};
+
+const statusBox = document.getElementById('status');
+function showStatus(msg, type){ statusBox.textContent = msg; statusBox.className = 'status ' + type; statusBox.scrollIntoView({behavior:'smooth', block:'center'}); }
+function hideStatus(){ statusBox.className = 'status hidden'; }
+function todayISO(){ const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function setGroupError(id, msg){ const g = document.getElementById(id); g.classList.add('group-error'); if(!g.querySelector('.error-msg')){ const d = document.createElement('div'); d.className = 'error-msg'; d.textContent = msg; g.appendChild(d); } }
+function clearGroupError(id){ const g = document.getElementById(id); g.classList.remove('group-error'); const m = g.querySelector('.error-msg'); if(m) m.remove(); }
+form.addEventListener('change', e => { if(e.target.name === 'software') clearGroupError('softwareGroup'); if(e.target.name === 'paymentMethods') clearGroupError('paymentGroup'); });
+canvas.addEventListener('pointerup', () => clearGroupError('signatureGroup'));
+form.signatureDate.value = todayISO();
+
+// Confirm before wiping the form; reset the extras too
+document.getElementById('resetBtn').addEventListener('click', e => { if(!confirm('Clear everything you have entered?')) e.preventDefault(); });
+form.addEventListener('reset', () => setTimeout(() => { hideStatus(); form.signatureDate.value = todayISO(); }, 0));
+document.getElementById('printCopy').addEventListener('click', () => window.print());
+
+function newSubmissionId(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  const rnd = (crypto.getRandomValues(new Uint32Array(1))[0] % 0xFFFF).toString(16).toUpperCase().padStart(4,'0');
+  return `MIP-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${rnd}`;
+}
+
+// Small signature thumbnail (kept compact so it fits in one sheet cell)
+function signatureThumb(){
+  const c = document.createElement('canvas'); c.width = 300; c.height = 100;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,300,100); x.drawImage(canvas, 0, 0, 300, 100);
+  return c.toDataURL('image/png');
+}
+
+function validateCustom(){
+  let first = null;
+  const fail = (id, msg) => { setGroupError(id, msg); first = first || document.getElementById(id); };
+  if(!form.querySelector('input[name="software"]:checked')) fail('softwareGroup', 'Select at least one software package.');
+  if(!form.querySelector('input[name="paymentMethods"]:checked')) fail('paymentGroup', 'Select at least one accepted payment method.');
+  if(!hasSignature) fail('signatureGroup', 'Please sign in the box above.');
+  if(document.getElementById('softwareOther').checked && !form.otherSoftware.value.trim()){ form.otherSoftware.focus(); showStatus('Please specify the other software.', 'err'); return false; }
+  if(form.installDate.value && form.completionDate.value && form.completionDate.value < form.installDate.value){ form.completionDate.focus(); showStatus('Expected completion date cannot be before the installation start date.', 'err'); return false; }
+  if(first){ first.scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+  return true;
+}
+
+function buildRecord(){
+  const d = {};
+  new FormData(form).forEach((v,k) => {
+    if(v instanceof File){ if(v.name) d[k] = v.name; return; }
+    if(k === 'website_hp' || k === 'signatureData') return;
+    d[k] = d[k] === undefined ? v : (Array.isArray(d[k]) ? [...d[k], v] : [d[k], v]);
+  });
+  ['software','paymentMethods','addons','checklist'].forEach(k => { d[k] = d[k] === undefined ? [] : (Array.isArray(d[k]) ? d[k] : [d[k]]); });
+  d.software = d.software.map(x => x === 'Other' ? 'Other: ' + (d.otherSoftware || '').trim() : x);
+  d.submissionId = form.dataset.sid || (form.dataset.sid = newSubmissionId());
+  d.submittedAt = new Date().toISOString();
+  d.contactName = (d.firstName + ' ' + d.lastName).trim();
+  return d;
+}
+
+async function sendRecord(rec){
+  const join = v => Array.isArray(v) ? v.join(', ') : (v == null ? '' : String(v));
+  let details = JSON.stringify(rec);
+  if(details.length > 45000) details = details.slice(0, 45000);      // Google Sheets cell limit is 50,000 characters
+  const withSig = JSON.stringify({...rec, signatureImage: signatureThumb()});
+  if(withSig.length <= 45000) details = withSig;
+
+  if(CONFIG.MODE === 'webhook'){
+    if(!CONFIG.WEBHOOK_URL) throw new Error('WEBHOOK_URL is not set.');
+    await fetch(CONFIG.WEBHOOK_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: withSig.length <= 200000 ? withSig : details });
+    return;
+  }
+  if(CONFIG.GOOGLE_FORM_URL.includes('PASTE_FORM_ID_HERE')) throw new Error('This form is not connected to Google Sheets yet (GOOGLE_FORM_URL not set).');
+  if(Object.values(CONFIG.ENTRIES).some(v => /^entry\.0+\d$/.test(v) || /^entry\.0{6,}/.test(v))) throw new Error('Google Form entry IDs are not set in CONFIG.ENTRIES.');
+  const E = CONFIG.ENTRIES, p = new URLSearchParams();
+  p.set(E.submissionId, rec.submissionId);
+  p.set(E.businessName, rec.businessName);
+  p.set(E.contactName, rec.contactName);
+  p.set(E.contactPhone, rec.contactPhone);
+  p.set(E.customerEmail, rec.customerEmail);
+  p.set(E.address, rec.address);
+  p.set(E.software, join(rec.software));
+  p.set(E.addons, join(rec.addons));
+  p.set(E.orderReference, join(rec.orderReference));
+  p.set(E.totalFee, join(rec.totalFee));
+  p.set(E.trainingMethod, join(rec.trainingMethod));
+  p.set(E.installDate, join(rec.installDate));
+  p.set(E.location, join(rec.location));
+  p.set(E.termsAccepted, rec.termsAccepted ? 'Yes' : 'No');
+  p.set(E.signatoryName, rec.signatoryName);
+  p.set(E.details, details);
+  await fetch(CONFIG.GOOGLE_FORM_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: p });
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault(); hideStatus();
+  ['softwareGroup','paymentGroup','signatureGroup'].forEach(clearGroupError);
+  if(form.website_hp.value) return;                                  // bot
+  if(!validateCustom()) return;
+  const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'Submitting...';
+  showStatus('Submitting your form. Please keep this page open.', 'info');
+  try{
+    const rec = buildRecord();
+    await sendRecord(rec);
+    document.getElementById('refId').textContent = 'Reference: ' + rec.submissionId;
+    const hasFiles = (form.businessLogo.files.length + form.priceList.files.length) > 0;
+    document.getElementById('fileReminder').textContent = hasFiles ? 'You selected a logo or price list. Please send those files to Mbayom IT-Point on WhatsApp (+234 815 811 5339) or email, quoting your reference number.' : '';
+    form.classList.add('hidden'); document.querySelector('.progress-wrap').classList.add('hidden');
+    document.getElementById('success').classList.remove('hidden'); window.scrollTo({top:0, behavior:'smooth'});
+  }catch(err){
+    showStatus(err.message + ' Your entries are still on this page, so you can try again. If it keeps failing, call +234 815 811 5339.', 'err');
+    btn.disabled = false; btn.textContent = 'Submit form';
+  }
+});
+document.getElementById('newForm').addEventListener('click', () => {
+  delete form.dataset.sid; form.reset(); form.classList.remove('hidden'); document.querySelector('.progress-wrap').classList.remove('hidden');
+  document.getElementById('success').classList.add('hidden');
+  const b = document.getElementById('submitBtn'); b.disabled = false; b.textContent = 'Submit form'; window.scrollTo({top:0});
+});
+
 updateProgress();
 </script>
 </body>
